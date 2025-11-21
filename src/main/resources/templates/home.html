@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+    <link th:replace="~{fragments/header :: css}">
+    <style>
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+        }
+        .hero-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 80vh; /* Adjusted for navbar */
+        }
+        .welcome-card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+        p {
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+        .roles {
+            font-weight: bold;
+            color: #0d6efd; /* Bootstrap primary */
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav th:replace="~{fragments/header :: header}"></nav>
+
+    <div class="hero-container">
+        <div class="welcome-card">
+            <h1>Welcome!</h1>
+
+            <div sec:authorize="isAuthenticated()">
+                <p>Hello, <span sec:authentication="name">User</span>!</p>
+                <p>
+                    Your roles:
+                    <span class="roles" sec:authentication="principal.authorities">Roles</span>
+                </p>
+            </div>
+
+            <div sec:authorize="!isAuthenticated()">
+                <p>You are not logged in.</p>
+                <a href="/admin/login" class="btn btn-primary">Go to Login</a>
+            </div>
+        </div>
+    </div>
+
+    <script th:replace="~{fragments/header :: js}"></script>
+
+</body>
+
+</html>

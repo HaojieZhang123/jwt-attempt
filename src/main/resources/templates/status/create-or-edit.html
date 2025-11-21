@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<head>
+    <title>Status</title>
+    <link th:replace="~{fragments/header :: css}">
+</head>
+
+<body>
+
+    <nav th:replace="~{fragments/header :: header}"></nav>
+
+    <div class="container">
+        <h1 th:if="${edit}">Edit status</h1>
+        <h1 th:unless="${edit}">Create new status</h1>
+
+        <form th:action="${edit} ? @{/admin/status/edit/{id}(id=${status.id})} : @{/admin/status/create}" method="post"
+            th:object="${status}">
+
+            <div class="mb-3">
+                <label for="name" class="form-label">Name:</label>
+                <input type="text" id="name" name="name" th:field="*{name}" placeholder="Status name" required
+                    th:errorclass="is-invalid" class="form-control" />
+
+                <div th:if="${#fields.hasErrors('name')}">
+                    <ul>
+                        <li th:each="error : ${#fields.errors('name')}" th:text="${error}"></li>
+                    </ul>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save</button>
+        </form>
+    </div>
+
+    <script th:replace="~{fragments/header :: js}"></script>
+
+</body>
+
+</html>
